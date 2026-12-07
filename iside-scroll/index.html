@@ -36,7 +36,7 @@
 
 /* Carta geografica reale e micro-approfondimenti a soffietto */
 .mapframe{padding:0;overflow:hidden;box-shadow:0 8px 22px #2b281b18}
-#map-real{height:clamp(265px,65vw,355px);width:100%;z-index:1;background:#bcd7d3;pointer-events:none}
+#map-real{height:clamp(340px,75vw,490px);width:100%;z-index:1;background:#bcd7d3}.isis-label{background:#fff9e7;border:1px solid #bb9a6c;border-radius:4px;color:#493722;font:700 12px system-ui;box-shadow:0 1px 4px #392b2233}.isis-key{display:flex;flex-wrap:wrap;gap:6px 15px;margin-bottom:8px}.isis-key b{font-size:15px}.isis-sites{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:5px;margin-top:8px}.isis-sites button{font:600 12px system-ui;text-align:left;background:#fff9e7;color:#493722;border:1px solid #c6a272;border-radius:4px;padding:8px;cursor:pointer}.isis-sites button:focus-visible{outline:2px solid #9e302d}
 #map-real .leaflet-control-attribution{font:9px system-ui,sans-serif!important;background:#fffdf1d9!important}
 .map-legend{padding:10px 12px;background:#f8f0de;font:12px/1.45 system-ui,sans-serif;color:#63503a}
 .map-legend .line{display:inline-block;width:26px;border-top:3px solid #b4322f;vertical-align:middle;margin:0 6px 2px 0}
@@ -82,10 +82,10 @@
 <p class="lead">Attraverso gli scambi e i contatti culturali, il culto di Iside si diffuse dall'Egitto al mondo greco e romano.</p>
 <figure class="reveal">
 <div class="mapframe">
-<div id="map-real" role="img" aria-label="Carta geografica reale OpenStreetMap del Mediterraneo: una linea rossa collega l'Egitto, presso Alessandria, a Lupiae, l'odierna Lecce."></div>
-<div class="map-legend"><span class="line"></span>Diffusione del culto dall'Egitto a Lupiae: collegamento illustrativo, <strong>non una rotta storica ricostruita</strong>.</div>
+<div id="map-real" role="region" aria-label="Mappa interattiva dei centri del culto di Iside nel Mediterraneo"></div>
+<div class="map-legend"><div class="isis-key"><span><b style="color:#a46b20">●</b> Egitto</span><span><b style="color:#246c80">●</b> Mondo ellenistico</span><span><b style="color:#a52f2f">●</b> Italia romana</span><span><b style="color:#76285c">◆</b> Lupiae</span></div><span class="line" style="border-top-style:dashed"></span>Direttrici culturali indicative, non rotte nautiche documentate. Seleziona un centro per approfondire.<div class="isis-sites" id="isis-sites"></div></div>
 </div>
-<figcaption class="mapnote">Base geografica reale: © OpenStreetMap contributors. La linea rossa rappresenta una relazione culturale, non un itinerario nautico accertato.</figcaption>
+<figcaption class="mapnote">Carta geografica attuale: © OpenStreetMap contributors. I centri sono una selezione di testimonianze, non tutte contemporanee. Fonti: <a href="https://academic.oup.com/edited-volume/43505/chapter/364129326">Oxford Academic</a> e <a href="https://www.metmuseum.org/de/essays/mystery-cults-in-the-greek-and-roman-world">Metropolitan Museum of Art</a>.</figcaption>
 </figure>
 <p class="motto reveal">La religione egizia non rimase confinata lungo il Nilo: alcune sue divinità furono venerate anche nelle città dell'Impero romano.</p>
 </section>
@@ -158,16 +158,32 @@
 <script>
 (()=>{'use strict';
 if(window.L&&document.getElementById('map-real')){
- const map=L.map('map-real',{zoomControl:false,dragging:false,touchZoom:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,tap:false,attributionControl:true});
+ const map=L.map('map-real',{scrollWheelZoom:false,dragging:!L.Browser.mobile,touchZoom:true,zoomSnap:.25});
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
- const egypt=[31.2001,29.9187],lupiae=[40.3515,18.1750];
- const route=L.polyline([egypt,lupiae],{color:'#af342f',weight:4,opacity:0.95,dashArray:'9 6',interactive:false}).addTo(map);
- const pin=(where,name)=>L.circleMarker(where,{radius:7,color:'#fff5df',weight:2,fillColor:'#a52f2f',fillOpacity:1,interactive:false}).addTo(map);
- pin(egypt,'Egitto');pin(lupiae,'Lupiae');
- map.fitBounds(route.getBounds().pad(.27),{animate:false});
- L.marker(egypt,{icon:L.divIcon({className:'',html:'<span style="background:#fff9e7;padding:3px 6px;font:700 12px system-ui;white-space:nowrap;border-radius:3px;border:1px solid #bb9a6c">Egitto</span>',iconSize:[72,24],iconAnchor:[36,-9]}),interactive:false}).addTo(map);
- L.marker(lupiae,{icon:L.divIcon({className:'',html:'<span style="background:#fff9e7;padding:3px 6px;font:700 12px system-ui;white-space:nowrap;border-radius:3px;border:1px solid #bb9a6c">Lupiae · Lecce</span>',iconSize:[110,24],iconAnchor:[55,32]}),interactive:false}).addTo(map);
+ const sites=[
+ {n:'Alessandria',p:[31.2001,29.9187],c:'#a46b20',d:'bottom',t:'Egitto tolemaico: importante centro di diffusione dei culti di Iside e Serapide.'},
+ {n:'Delo',p:[37.399,25.267],c:'#246c80',d:'right',t:'Età ellenistica: santuario di Iside e snodo commerciale dell’Egeo.'},
+ {n:'Pozzuoli',p:[40.823,14.121],c:'#a52f2f',d:'left',t:'Puteoli: porto campano e centro dei culti alessandrini già in età repubblicana.'},
+ {n:'Pompei',p:[40.750,14.488],c:'#a52f2f',d:'bottom',t:'Tempio di Iside, ricostruito dopo il terremoto del 62 d.C. e sepolto nel 79 d.C.'},
+ {n:'Roma',p:[41.893,12.483],c:'#a52f2f',d:'top',t:'Culto attestato dalla fine del II secolo a.C.; grande sviluppo in età imperiale.'},
+ {n:'Lupiae · Lecce',p:[40.3515,18.175],c:'#76285c',d:'right',t:'Il santuario di Palazzo Vernazza documenta la presenza dei culti isiaci nel Salento romano.'}
+ ];
+ const line=(pts,color)=>L.polyline(pts,{color,weight:3,opacity:.85,dashArray:'7 7',interactive:false}).addTo(map);
+ line([sites[0].p,sites[1].p,sites[2].p],'#a52f2f');
+ line([sites[2].p,sites[4].p],'#a52f2f');
+ line([sites[1].p,sites[5].p],'#76285c');
+ const list=document.getElementById('isis-sites');
+ sites.forEach((s,i)=>{
+ const m=L.circleMarker(s.p,{radius:i===5?9:6,color:'#fff9e7',weight:2,fillColor:s.c,fillOpacity:1}).addTo(map);
+ m.bindTooltip(s.n,{permanent:true,direction:s.d,className:'isis-label',offset:s.d==='bottom'?[0,7]:s.d==='top'?[0,-7]:s.d==='left'?[-7,0]:[7,0]});
+ m.bindPopup('<strong>'+s.n+'</strong><br>'+s.t);
+ const b=document.createElement('button');b.type='button';b.textContent=s.n;b.style.borderLeft='5px solid '+s.c;b.addEventListener('click',()=>{map.panTo(s.p);m.openPopup()});list.appendChild(b);
+ });
+ const bounds=L.latLngBounds(sites.map(s=>s.p));const fit=()=>{map.invalidateSize();map.fitBounds(bounds,{padding:[35,40],animate:false})};fit();
+ L.Control.Reset=L.Control.extend({onAdd(){const b=L.DomUtil.create('button','leaflet-bar');b.type='button';b.textContent='↺';b.title='Mostra tutti i centri';b.setAttribute('aria-label','Mostra tutti i centri');b.style.cssText='background:white;padding:7px;cursor:pointer;font-size:18px';L.DomEvent.disableClickPropagation(b);L.DomEvent.on(b,'click',fit);return b}});new L.Control.Reset({position:'topright'}).addTo(map);
+ addEventListener('resize',fit);
 }
+
 const root=document.documentElement;let busy=false;function progress(){const max=Math.max(1,root.scrollHeight-innerHeight);root.style.setProperty('--progress',String(Math.min(1,Math.max(0,scrollY/max))));busy=false}addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(progress)}},{passive:true});addEventListener('resize',progress);progress();const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!reduced&&'IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{rootMargin:'0px 0px -5% 0px',threshold:0.06});document.querySelectorAll('.reveal').forEach(e=>observer.observe(e))}else document.querySelectorAll('.reveal').forEach(e=>e.classList.add('visible'))})();
 </script>
 </body></html>
