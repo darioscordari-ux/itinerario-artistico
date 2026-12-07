@@ -11,7 +11,6 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="manifest" href="manifest.webmanifest">
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzxjAOu+L7yXtMOgLqY1iZI=" crossorigin="">
 <title>Dall'Egitto al Salento · Il viaggio di Iside</title>
 <style>
 :root{color-scheme:light;--ink:#1a393a;--earth:#9e5a37;--ochre:#bd8e4a;--paper:#f6ead2;--soft:#fff8e7;--shadow:rgba(48,30,9,.15);--progress:0}
@@ -26,7 +25,7 @@
 .photograph{overflow:hidden;background:#dfc9a4;border-radius:3px;box-shadow:0 7px 18px var(--shadow);margin:22px 0 12px;position:relative}.photograph img{width:100%;height:auto}.photograph.wide img{max-height:425px;object-fit:cover}.photograph.portrait img{max-height:435px;object-fit:contain;background:#e6d8c3}.photograph.portrait.tall img{max-height:470px}.photograph .tag{position:absolute;left:12px;top:12px;padding:7px 10px;border-radius:3px;background:#173d3bdc;color:#fff7e7;letter-spacing:.1em;text-transform:uppercase;font:700 10px system-ui,sans-serif}
 .credit{font:12px/1.45 system-ui,sans-serif;color:#76644e;margin:7px 2px 23px}.caption{font-size:14px;line-height:1.55;padding-left:13px;border-left:2px solid var(--ochre);color:#64513d;margin:13px 0 20px}.duo{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin:25px 0}.duo .tile{background:#eee0c2;padding:14px;border-radius:4px;border-top:3px solid #a1703c}.duo strong{font-size:15px;color:var(--ink);display:block;margin-bottom:7px}.duo p{font-size:14px;margin:0;line-height:1.43}
 .motto{margin:25px 0 8px;padding:19px 17px;background:#e8d1a5;border-left:4px solid var(--earth);font-size:17px;line-height:1.53;color:#33453c}
-.mapframe{margin:25px 0 12px;border:1px solid #c6a272;background:#e4dbc1;border-radius:4px;padding:10px}.mapframe svg{display:block;width:100%;height:auto}.mapnote{font:12px/1.4 system-ui,sans-serif;color:#76644e;margin:0 0 15px}
+
 .numbers{display:grid;gap:19px;margin:22px 0}.numberline{display:grid;grid-template-columns:38px 1fr;gap:12px}.numberline b{display:grid;place-items:center;border:1px solid #b48750;width:33px;height:33px;background:#efe0bc;color:var(--earth);font-size:20px}.numberline div{font-size:16px;line-height:1.47}.numberline strong{display:block;font-size:19px;color:var(--ink);margin-bottom:2px}
 .place{margin:31px 0 0;display:grid;gap:6px;padding:12px 0;border-top:1px solid #c4aa80;border-bottom:1px solid #c4aa80}.place strong{color:var(--ink);font-size:18px}.place span{font:13px/1.5 system-ui,sans-serif;color:#604f3f}
 .ending{text-align:center;padding:68px 0 32px;border-top:1px solid #bc9d6c}.ending h2{font-size:clamp(31px,7vw,44px);line-height:1.12}.ending p{font-size:18px;color:#594d3d}.sources{text-align:left;font:12px/1.5 system-ui,sans-serif;border-top:1px solid #bf9d6c;margin-top:45px;padding-top:17px;color:#5c5849}.sources p{margin:7px 0;font:12px/1.55 system-ui,sans-serif}.source-links{padding:0 0 0 15px}.source-links li{margin:5px 0}.citation-note{font-size:12px;color:#796b56}
@@ -34,12 +33,13 @@
 @media(max-width:650px){.scroll{margin:29px 9px 42px}.hero{min-height:72svh;padding-top:70px}.sheet{padding-left:24px;padding-right:24px}.section{padding-top:47px;padding-bottom:27px}.duo{gap:8px}.duo .tile{padding:11px}.duo strong{font-size:14px}.duo p{font-size:13px}.photograph.wide img{max-height:360px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hint .arr{animation:none}.reveal{opacity:1;transform:none;transition:none}}
 
-/* Carta geografica reale e micro-approfondimenti a soffietto */
-.mapframe{padding:0;overflow:hidden;box-shadow:0 8px 22px #2b281b18}
-#map-real{height:clamp(340px,75vw,490px);width:100%;z-index:1;background:#bcd7d3}.isis-label{background:#fff9e7;border:1px solid #bb9a6c;border-radius:4px;color:#493722;font:700 12px system-ui;box-shadow:0 1px 4px #392b2233}.isis-key{display:flex;flex-wrap:wrap;gap:6px 15px;margin-bottom:8px}.isis-key b{font-size:15px}.isis-sites{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:5px;margin-top:8px}.isis-sites button{font:600 12px system-ui;text-align:left;background:#fff9e7;color:#493722;border:1px solid #c6a272;border-radius:4px;padding:8px;cursor:pointer}.isis-sites button:focus-visible{outline:2px solid #9e302d}
-#map-real .leaflet-control-attribution{font:9px system-ui,sans-serif!important;background:#fffdf1d9!important}
-.map-legend{padding:10px 12px;background:#f8f0de;font:12px/1.45 system-ui,sans-serif;color:#63503a}
-.map-legend .line{display:inline-block;width:26px;border-top:3px solid #b4322f;vertical-align:middle;margin:0 6px 2px 0}
+/* Percorso storico e micro-approfondimenti */
+.journey{list-style:none;padding:0;margin:27px 0;position:relative;display:grid;gap:14px}.journey:before{content:"";position:absolute;left:20px;top:24px;bottom:24px;width:2px;background:#b99561}.journey li{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:start}.journey .step{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#204442;color:#fff4d8;border:3px solid #d5b787;font:700 16px Georgia,serif}.journey article{padding:15px 16px;background:#fff8e7;border:1px solid #d5b787;border-radius:5px;box-shadow:0 3px 9px #4a2b1710}.journey .era{display:block;color:#9e5a37;font:700 10px/1.5 system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;margin-bottom:5px}.journey h3{margin:0 0 7px;font-size:23px;line-height:1.15}.journey p{font-size:15px;line-height:1.5;margin:0}.journey .example{display:block;margin-top:8px;padding-top:8px;border-top:1px solid #d5b787;font:13px/1.5 system-ui,sans-serif;color:#65513a}.journey li:last-child article{background:#e8d1a5;border-color:#a2613b}.journey li:last-child .step{background:#9e5a37}.journey-note{font:12px/1.5 system-ui,sans-serif;color:#76644e}.journey-mechanism{margin:18px 0;padding:14px 16px;border:1px solid #b99561;background:#eee0c2;border-radius:4px}.journey-mechanism strong{color:#204442}.journey-mechanism p{margin:5px 0 0;font-size:15px}
+
+
+
+
+
 .insight{margin:14px 0;background:#efe0c3;border:1px solid #d5b787;border-left:3px solid #a2613b;border-radius:4px}
 .insight summary{display:flex;align-items:center;justify-content:space-between;gap:9px;cursor:pointer;list-style:none;padding:13px 14px;font:700 14px/1.4 system-ui,sans-serif;color:#204442}
 .insight summary::-webkit-details-marker{display:none}
@@ -80,13 +80,14 @@
 <div class="section-number">02 · La diffusione</div>
 <h2>Dal Nilo al Mediterraneo</h2>
 <p class="lead">Attraverso gli scambi e i contatti culturali, il culto di Iside si diffuse dall'Egitto al mondo greco e romano.</p>
-<figure class="reveal">
-<div class="mapframe">
-<div id="map-real" role="region" aria-label="Mappa interattiva dei centri del culto di Iside nel Mediterraneo"></div>
-<div class="map-legend"><div class="isis-key"><span><b style="color:#a46b20">●</b> Egitto</span><span><b style="color:#246c80">●</b> Mondo ellenistico</span><span><b style="color:#a52f2f">●</b> Italia romana</span><span><b style="color:#76285c">◆</b> Lupiae</span></div><span class="line" style="border-top-style:dashed"></span>Direttrici culturali indicative, non rotte nautiche documentate. Seleziona un centro per approfondire.<div class="isis-sites" id="isis-sites"></div></div>
-</div>
-<figcaption class="mapnote">Carta geografica attuale: © OpenStreetMap contributors. I centri sono una selezione di testimonianze, non tutte contemporanee. Fonti: <a href="https://academic.oup.com/edited-volume/43505/chapter/364129326">Oxford Academic</a> e <a href="https://www.metmuseum.org/de/essays/mystery-cults-in-the-greek-and-roman-world">Metropolitan Museum of Art</a>.</figcaption>
-</figure>
+<ol class="journey" aria-label="Le fasi della diffusione del culto di Iside">
+<li><span class="step" aria-hidden="true">1</span><article><span class="era">Antico Egitto · le origini</span><h3>Una dea egizia</h3><p>Iside è venerata come dea della maternità, della magia e della protezione.</p></article></li>
+<li><span class="step" aria-hidden="true">2</span><article><span class="era">Dal III secolo a.C. · età ellenistica</span><h3>Il mondo greco</h3><p>Nell’Egitto dei Tolomei, i contatti tra culture egizie e greche favoriscono la diffusione del culto nel Mediterraneo orientale.</p><span class="example"><strong>Una testimonianza:</strong> i santuari di Iside a Delo, nell’Egeo.</span></article></li>
+<li><span class="step" aria-hidden="true">3</span><article><span class="era">Tarda Repubblica ed età imperiale</span><h3>Il mondo romano</h3><p>Il culto raggiunge numerose città dell’Italia romana e si diffonde nell’Impero, convivendo con le divinità tradizionali.</p><span class="example"><strong>Una testimonianza:</strong> il tempio di Iside a Pompei.</span></article></li>
+<li><span class="step" aria-hidden="true">4</span><article><span class="era">Il Salento romano</span><h3>Iside a Lupiae</h3><p>Anche l’antica Lecce accoglie il culto di Iside e Serapide.</p><span class="example"><strong>La prova archeologica:</strong> il santuario rinvenuto sotto Palazzo Vernazza.</span></article></li>
+</ol>
+<div class="journey-mechanism"><strong>Come si diffondeva il culto?</strong><p>Mercanti, marinai, viaggiatori e comunità residenti nei porti favorivano gli scambi di idee, tradizioni e pratiche religiose.</p></div>
+<p class="journey-note">Le fasi sintetizzano un processo storico graduale, non un unico itinerario né una successione di fondazioni.</p>
 <p class="motto reveal">La religione egizia non rimase confinata lungo il Nilo: alcune sue divinità furono venerate anche nelle città dell'Impero romano.</p>
 </section>
 
@@ -150,40 +151,12 @@
 <h2>Iside tra i culti del mondo romano</h2>
 <p>Il santuario di Lupiae testimonia come <strong>la religione egizia sia entrata a far parte dei diversi culti praticati nel mondo romano</strong>. A Lecce, Iside e Serapide erano venerati all’interno di una società che accoglieva divinità e tradizioni di origini differenti.</p>
 <div class="place"><strong>Palazzo Castromediano-Vernazza · Lecce</strong><span>Vico Vernazza 8 · Qui è visitabile il percorso archeologico con i resti del santuario.</span></div>
-<div class="sources"><strong>Fonti e immagini</strong><p>Testi basati su Palazzo Vernazza, Comune di Lecce e ricerche dell'Università del Salento. Le foto sono autentiche; il plastico rappresenta Pompei e non Lupiae. Nessuna ricostruzione inventata è presentata come evidenza archeologica.</p><ul class="source-links"><li><a href="https://www.museoarcheologiconapoli.it/portfolio-item/tempio-di-iside/">MANN · il plastico e le decorazioni del Tempio di Iside a Pompei</a></li><li><a href="https://pompeiisites.org/en/visiting-info/map-and-guide-to-the-excavations/">Parco archeologico di Pompei · guida agli scavi</a></li><li><a href="https://www.pompeiiinpictures.com/pompeiiinpictures/R8/8%2007%2028%20p12.htm">Pompeii in Pictures · fotografia del plastico, Buzz Ferebee</a></li><li><a href="https://www.openstreetmap.org/copyright">OpenStreetMap · cartografia e attribuzione</a></li><li><a href="https://www.palazzovernazza.it/visit-vernazza/">Palazzo Vernazza · Il santuario</a></li><li><a href="https://visitlecce.eu/it/luogo/palazzo-castromediano-vernazza">Visit Lecce · Palazzo Vernazza e plastico del MUST</a></li><li><a href="https://arteeluoghi.it/index.php/2020/10/09/palazzo-vernazza-e-i-suoi-ipogei-lecce-da-scoprire/">Arte e Luoghi · fotografie degli scavi</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Statuette_of_Isis_nursing_Horus,_dedicated_by_Ankhhor_MET_45.2.10_EGDP013278.jpg">The Met · Iside con Horo (CC0)</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Naples_National_Archaeological_Museum_(14399322638).jpg">Modello di Pompei · Carole Raddato (CC BY-SA 2.0)</a></li></ul><p class="citation-note">Le immagini di Palazzo Vernazza e Arte e Luoghi sono mostrate dai siti originali, con attribuzione. L'app non include fotografie prive di provenienza.</p></div>
+<div class="sources"><strong>Fonti e immagini</strong><p>Testi basati su Palazzo Vernazza, Comune di Lecce e ricerche dell'Università del Salento. Le foto sono autentiche; il plastico rappresenta Pompei e non Lupiae. Nessuna ricostruzione inventata è presentata come evidenza archeologica.</p><ul class="source-links"><li><a href="https://www.museoarcheologiconapoli.it/portfolio-item/tempio-di-iside/">MANN · il plastico e le decorazioni del Tempio di Iside a Pompei</a></li><li><a href="https://pompeiisites.org/en/visiting-info/map-and-guide-to-the-excavations/">Parco archeologico di Pompei · guida agli scavi</a></li><li><a href="https://www.pompeiiinpictures.com/pompeiiinpictures/R8/8%2007%2028%20p12.htm">Pompeii in Pictures · fotografia del plastico, Buzz Ferebee</a></li><li><a href="https://www.palazzovernazza.it/visit-vernazza/">Palazzo Vernazza · Il santuario</a></li><li><a href="https://visitlecce.eu/it/luogo/palazzo-castromediano-vernazza">Visit Lecce · Palazzo Vernazza e plastico del MUST</a></li><li><a href="https://arteeluoghi.it/index.php/2020/10/09/palazzo-vernazza-e-i-suoi-ipogei-lecce-da-scoprire/">Arte e Luoghi · fotografie degli scavi</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Statuette_of_Isis_nursing_Horus,_dedicated_by_Ankhhor_MET_45.2.10_EGDP013278.jpg">The Met · Iside con Horo (CC0)</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Naples_National_Archaeological_Museum_(14399322638).jpg">Modello di Pompei · Carole Raddato (CC BY-SA 2.0)</a></li></ul><p class="citation-note">Le immagini di Palazzo Vernazza e Arte e Luoghi sono mostrate dai siti originali, con attribuzione. L'app non include fotografie prive di provenienza.</p></div>
 </footer>
 </div><div class="roller bottom" aria-hidden="true"></div>
 </main>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 (()=>{'use strict';
-if(window.L&&document.getElementById('map-real')){
- const map=L.map('map-real',{scrollWheelZoom:false,dragging:!L.Browser.mobile,touchZoom:true,zoomSnap:.25});
- L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
- const sites=[
- {n:'Alessandria',p:[31.2001,29.9187],c:'#a46b20',d:'bottom',t:'Egitto tolemaico: importante centro di diffusione dei culti di Iside e Serapide.'},
- {n:'Delo',p:[37.399,25.267],c:'#246c80',d:'right',t:'Età ellenistica: santuario di Iside e snodo commerciale dell’Egeo.'},
- {n:'Pozzuoli',p:[40.823,14.121],c:'#a52f2f',d:'left',t:'Puteoli: porto campano e centro dei culti alessandrini già in età repubblicana.'},
- {n:'Pompei',p:[40.750,14.488],c:'#a52f2f',d:'bottom',t:'Tempio di Iside, ricostruito dopo il terremoto del 62 d.C. e sepolto nel 79 d.C.'},
- {n:'Roma',p:[41.893,12.483],c:'#a52f2f',d:'top',t:'Culto attestato dalla fine del II secolo a.C.; grande sviluppo in età imperiale.'},
- {n:'Lupiae · Lecce',p:[40.3515,18.175],c:'#76285c',d:'right',t:'Il santuario di Palazzo Vernazza documenta la presenza dei culti isiaci nel Salento romano.'}
- ];
- const line=(pts,color)=>L.polyline(pts,{color,weight:3,opacity:.85,dashArray:'7 7',interactive:false}).addTo(map);
- line([sites[0].p,sites[1].p,sites[2].p],'#a52f2f');
- line([sites[2].p,sites[4].p],'#a52f2f');
- line([sites[1].p,sites[5].p],'#76285c');
- const list=document.getElementById('isis-sites');
- sites.forEach((s,i)=>{
- const m=L.circleMarker(s.p,{radius:i===5?9:6,color:'#fff9e7',weight:2,fillColor:s.c,fillOpacity:1}).addTo(map);
- m.bindTooltip(s.n,{permanent:true,direction:s.d,className:'isis-label',offset:s.d==='bottom'?[0,7]:s.d==='top'?[0,-7]:s.d==='left'?[-7,0]:[7,0]});
- m.bindPopup('<strong>'+s.n+'</strong><br>'+s.t);
- const b=document.createElement('button');b.type='button';b.textContent=s.n;b.style.borderLeft='5px solid '+s.c;b.addEventListener('click',()=>{map.panTo(s.p);m.openPopup()});list.appendChild(b);
- });
- const bounds=L.latLngBounds(sites.map(s=>s.p));const fit=()=>{map.invalidateSize();map.fitBounds(bounds,{padding:[35,40],animate:false})};fit();
- L.Control.Reset=L.Control.extend({onAdd(){const b=L.DomUtil.create('button','leaflet-bar');b.type='button';b.textContent='↺';b.title='Mostra tutti i centri';b.setAttribute('aria-label','Mostra tutti i centri');b.style.cssText='background:white;padding:7px;cursor:pointer;font-size:18px';L.DomEvent.disableClickPropagation(b);L.DomEvent.on(b,'click',fit);return b}});new L.Control.Reset({position:'topright'}).addTo(map);
- addEventListener('resize',fit);
-}
-
 const root=document.documentElement;let busy=false;function progress(){const max=Math.max(1,root.scrollHeight-innerHeight);root.style.setProperty('--progress',String(Math.min(1,Math.max(0,scrollY/max))));busy=false}addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(progress)}},{passive:true});addEventListener('resize',progress);progress();const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!reduced&&'IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{rootMargin:'0px 0px -5% 0px',threshold:0.06});document.querySelectorAll('.reveal').forEach(e=>observer.observe(e))}else document.querySelectorAll('.reveal').forEach(e=>e.classList.add('visible'))})();
 </script>
 </body></html>
